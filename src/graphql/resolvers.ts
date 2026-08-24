@@ -1,3 +1,4 @@
+import { GraphQLError } from "graphql";
 import { prisma } from "../lib/prisma";
 import { parseId } from "../lib/validation";
 
@@ -39,9 +40,9 @@ export const resolvers = {
     ) => {
       const take = args.take ?? 10;
 
-      if (take <= 0) {
-        throw new Error("take must be greater than 0");
-      }
+        if (take <= 0) {
+           throw new GraphQLError("take must be greater than 0");
+            }
 
       const bookmarks = await prisma.bookmark.findMany({
         where: {
@@ -100,8 +101,8 @@ export const resolvers = {
       const name = args.name.trim();
 
       if (name.length === 0) {
-        throw new Error("Folder name cannot be empty");
-      }
+            throw new GraphQLError("Folder name cannot be empty");
+           }
 
       return prisma.folder.create({
         data: {
@@ -124,20 +125,20 @@ export const resolvers = {
       const title = args.title.trim();
 
       if (title.length === 0) {
-        throw new Error("Bookmark title cannot be empty");
-      }
+           throw new GraphQLError("Bookmark title cannot be empty");
+        }
 
       let parsedUrl: URL;
 
       try {
         parsedUrl = new URL(args.url);
       } catch {
-        throw new Error("Bookmark URL is invalid");
+        throw new GraphQLError("Bookmark URL is invalid");
       }
 
       if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
-        throw new Error("Bookmark URL must use http or https");
-      }
+            throw new GraphQLError("Bookmark URL must use http or https");
+           }
 
       const folderId = parseId(args.folderId, "folderId");
 
@@ -148,8 +149,8 @@ export const resolvers = {
       });
 
       if (!folder) {
-        throw new Error("Folder not found");
-      }
+         throw new GraphQLError("Folder not found");
+        }
 
       return prisma.bookmark.create({
         data: {
@@ -180,9 +181,9 @@ export const resolvers = {
         },
       });
 
-      if (!existingBookmark) {
-        throw new Error("Bookmark not found");
-      }
+     if (!existingBookmark) {
+         throw new GraphQLError("Bookmark not found");
+         }
 
       const data: {
         title?: string;
@@ -194,8 +195,8 @@ export const resolvers = {
         const title = args.title.trim();
 
         if (title.length === 0) {
-          throw new Error("Bookmark title cannot be empty");
-        }
+            throw new GraphQLError("Bookmark title cannot be empty");
+           }
 
         data.title = title;
       }
@@ -206,14 +207,14 @@ export const resolvers = {
         try {
           parsedUrl = new URL(args.url);
         } catch {
-          throw new Error("Bookmark URL is invalid");
+          throw new GraphQLError("Bookmark URL is invalid");
         }
 
         if (
           parsedUrl.protocol !== "http:" &&
           parsedUrl.protocol !== "https:"
         ) {
-          throw new Error("Bookmark URL must use http or https");
+          throw new GraphQLError("Bookmark URL must use http or https");
         }
 
         data.url = parsedUrl.toString();
@@ -246,7 +247,7 @@ export const resolvers = {
       });
 
       if (!existingBookmark) {
-        throw new Error("Bookmark not found");
+         throw new GraphQLError("Bookmark not found");
       }
 
       await prisma.bookmark.delete({
@@ -277,7 +278,7 @@ export const resolvers = {
       });
 
       if (!bookmark) {
-        throw new Error("Bookmark not found");
+         throw new GraphQLError("Bookmark not found");
       }
 
       const folder = await prisma.folder.findUnique({
@@ -287,7 +288,7 @@ export const resolvers = {
       });
 
       if (!folder) {
-        throw new Error("Folder not found");
+       throw new GraphQLError("Folder not found");
       }
 
       return prisma.bookmark.update({
