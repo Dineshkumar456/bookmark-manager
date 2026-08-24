@@ -50,19 +50,15 @@ Create a `.env` file in the project root:
 DATABASE_URL="postgresql://bookmark_user:bookmark_password@localhost:5433/bookmark_manager"
 ```
 
-### 5. Generate Prisma Client
+### 5. Generate Prisma Client and apply migrations
 
 ```bash
-bunx prisma generate
+bun run gendb
 ```
 
-### 6. Apply Prisma migrations
+This generates the Prisma Client and applies the existing Prisma migrations to PostgreSQL.
 
-```bash
-bunx prisma migrate dev
-```
-
-### 7. Start the GraphQL API
+### 6. Start the GraphQL API
 
 ```bash
 bun run dev

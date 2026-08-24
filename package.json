@@ -4,8 +4,9 @@
   "type": "module",
     "private": true,
 
-  "scripts": {
+      "scripts": {
   "dev": "bun run src/server.ts",
+  "gendb": "prisma generate && prisma migrate deploy",
   "typecheck": "bunx tsc --noEmit",
   "test": "bun test tests/resolver.test.ts && bun test tests/integration.test.ts"
 },
